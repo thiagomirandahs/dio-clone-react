@@ -1,0 +1,28 @@
+# Dependências
+/node_modules
+/.pnp
+.pnp.js
+
+# Build de produção
+/build
+
+# Testes
+/coverage
+
+# Variáveis de ambiente
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
