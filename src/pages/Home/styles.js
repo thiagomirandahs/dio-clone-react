@@ -40,3 +40,10 @@ export const Grid = styled.div`
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 20px;
 `;
+
+export const Vazio = styled.p`
+  padding: 48px 0;
+  text-align: center;
+  color: ${({ theme }) => theme.colors.textSecondary};
+  font-size: 16px;
+`;

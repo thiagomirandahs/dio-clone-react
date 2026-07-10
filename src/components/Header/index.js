@@ -1,6 +1,7 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { MdSearch } from "react-icons/md";
 
+import { useBusca } from "../../contexts/BuscaContext";
 import {
   Wrapper,
   Container,
@@ -13,10 +14,12 @@ import {
 
 // Cabeçalho adaptável à rota:
 // - Login/Cadastro: logo + botão que alterna entre "Entrar" e "Criar conta".
-// - Home (feed): logo + campo de busca + avatar (clicar no avatar volta ao login).
+// - Home/feed: logo + campo de busca (ligado ao BuscaContext) + avatar.
 const Header = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const { termo, setTermo } = useBusca();
+
   const isAuth = pathname.includes("login") || pathname.includes("cadastro");
   const isLogin = pathname.includes("login");
 
@@ -28,7 +31,12 @@ const Header = () => {
           {!isAuth && (
             <Search>
               <MdSearch />
-              <input placeholder="Buscar conteúdos..." aria-label="Buscar" />
+              <input
+                value={termo}
+                onChange={(evento) => setTermo(evento.target.value)}
+                placeholder="Buscar conteúdos..."
+                aria-label="Buscar conteúdos"
+              />
             </Search>
           )}
         </Left>
