@@ -1,12 +1,20 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 import Header from "../../components/Header";
-import Button from "../../components/Button";
-import { Page, Content, Box, Title, Text, Acoes } from "./styles";
+import Card from "../../components/Card";
+import conteudos from "../../services/conteudos";
+import {
+  Page,
+  Content,
+  Hero,
+  HeroTitle,
+  HeroText,
+  SectionTitle,
+  Grid,
+} from "./styles";
 
-// Tela simples exibida após um login/cadastro bem-sucedido.
+// Feed/Home do DIO Clone: saúda a pessoa usuária e lista os conteúdos em cards.
 const Home = () => {
-  const navigate = useNavigate();
   const { state } = useLocation();
   const nome = state?.nome ?? "Dev";
 
@@ -14,16 +22,20 @@ const Home = () => {
     <Page>
       <Header />
       <Content>
-        <Box>
-          <Title>Bem-vindo(a)! 🎉</Title>
-          <Text>
-            Olá, <strong>{nome}</strong>. Seu acesso foi um sucesso — agora é só
-            evoluir na sua jornada Tech.
-          </Text>
-          <Acoes>
-            <Button title="Sair" onClick={() => navigate("/login")} />
-          </Acoes>
-        </Box>
+        <Hero>
+          <HeroTitle>Olá, {nome}! 👋</HeroTitle>
+          <HeroText>
+            Continue evoluindo na sua jornada Tech. Escolha um conteúdo abaixo e
+            bora fazer acontecer.
+          </HeroText>
+        </Hero>
+
+        <SectionTitle>Destaques para você</SectionTitle>
+        <Grid>
+          {conteudos.map((item) => (
+            <Card key={item.id} {...item} />
+          ))}
+        </Grid>
       </Content>
     </Page>
   );

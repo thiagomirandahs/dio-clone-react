@@ -8,35 +8,35 @@ export const Page = styled.div`
 
 export const Content = styled.main`
   flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-`;
-
-export const Box = styled.div`
   width: 100%;
-  max-width: 460px;
-  background: ${({ theme }) => theme.colors.surface};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: 8px;
-  padding: 40px;
-  text-align: center;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
 `;
 
-export const Title = styled.h1`
-  font-size: 28px;
-  margin-bottom: 12px;
+export const Hero = styled.section`
+  margin-bottom: 32px;
 `;
 
-export const Text = styled.p`
+export const HeroTitle = styled.h1`
+  font-size: 32px;
+  margin-bottom: 8px;
+`;
+
+export const HeroText = styled.p`
   font-size: 16px;
   color: ${({ theme }) => theme.colors.textSecondary};
-  margin-bottom: 28px;
+  max-width: 560px;
   line-height: 1.5;
 `;
 
-export const Acoes = styled.div`
-  max-width: 200px;
-  margin: 0 auto;
+export const SectionTitle = styled.h2`
+  font-size: 20px;
+  margin-bottom: 16px;
+`;
+
+export const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
 `;

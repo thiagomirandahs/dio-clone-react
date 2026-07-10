@@ -30,7 +30,7 @@ entre elas, validação de formulário e componentes reutilizáveis.
 |------|------|-----------|
 | `/login` | **Login** | Banner + card com e-mail e senha, validados |
 | `/cadastro` | **Cadastro** | Banner + card com nome, e-mail e senha, validados |
-| `/home` | **Boas-vindas** | Mensagem de sucesso após login/cadastro |
+| `/home` | **Feed / Home** | Saudação personalizada + **grade de cards de conteúdos** (dados mock, renderizados com `.map`) |
 
 > 💡 **Dica:** depois de rodar (`npm start`), tire prints das telas e salve em uma pasta
 > `screenshots/` — depois é só referenciá-los aqui para deixar o README ainda mais completo.
@@ -54,9 +54,10 @@ em telas pequenas, o banner some e o formulário ocupa o centro.
 ## ✨ Funcionalidades
 
 - ✅ **Login** e **Cadastro** com **validação** (campos obrigatórios, e-mail válido, senha ≥ 6).
+- ✅ **Feed/Home**: saudação personalizada + **grade de cards** de conteúdos gerada a partir de uma lista (`.map`).
 - ✅ **Mensagens de erro** por campo e destaque visual da borda.
 - ✅ **Navegação SPA** entre login, cadastro e home (sem recarregar a página).
-- ✅ **Componentes reutilizáveis** (`Input`, `Button`, `Header`).
+- ✅ **Componentes reutilizáveis** (`Input`, `Button`, `Header` adaptável à rota, `Card`).
 - ✅ **Tema central** com styled-components + estilos globais.
 - ✅ **Responsivo** e com **acessibilidade básica** (`aria-label`, `<form>` semântico).
 
@@ -91,13 +92,16 @@ dio-clone-react/
 │   └── index.html
 ├── src/
 │   ├── components/            # componentes reutilizáveis (index.js + styles.js)
-│   │   ├── Header/
+│   │   ├── Header/            # adaptável à rota (busca+avatar na home)
 │   │   ├── Input/             # usa forwardRef p/ integrar com react-hook-form
-│   │   └── Button/
+│   │   ├── Button/
+│   │   └── Card/             # card de conteúdo do feed
 │   ├── pages/                 # telas
 │   │   ├── Login/
 │   │   ├── Cadastro/
-│   │   └── Home/
+│   │   └── Home/              # feed com grade de cards
+│   ├── services/
+│   │   └── conteudos.js       # dados mock do feed
 │   ├── styles/
 │   │   ├── global.js          # createGlobalStyle (reset + base)
 │   │   └── theme.js           # cores e gradiente da marca

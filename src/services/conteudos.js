@@ -1,0 +1,66 @@
+// Dados mock do feed. Em um app real viriam de uma API (o repo-base da DIO
+// usa json-server + db.json). Aqui ficam locais para o protótipo rodar sem back-end.
+const conteudos = [
+  {
+    id: 1,
+    categoria: "Front-end",
+    emoji: "⚛️",
+    cor: "linear-gradient(135deg, #61dafb 0%, #2d7ff9 100%)",
+    titulo: "Formação React Developer",
+    descricao: "Componentes, hooks, styled-components e projetos reais do zero ao deploy.",
+    aulas: 42,
+    horas: "12h",
+  },
+  {
+    id: 2,
+    categoria: "Dados",
+    emoji: "🐍",
+    cor: "linear-gradient(135deg, #ffd43b 0%, #ff922b 100%)",
+    titulo: "Python para Data Science",
+    descricao: "Pandas, NumPy e visualização de dados para análises do mundo real.",
+    aulas: 36,
+    horas: "10h",
+  },
+  {
+    id: 3,
+    categoria: "Back-end",
+    emoji: "☕",
+    cor: "linear-gradient(135deg, #f97316 0%, #b91c1c 100%)",
+    titulo: "Java e Spring Boot",
+    descricao: "APIs REST robustas, JPA e boas práticas para o mercado corporativo.",
+    aulas: 48,
+    horas: "15h",
+  },
+  {
+    id: 4,
+    categoria: "IA",
+    emoji: "🤖",
+    cor: "linear-gradient(135deg, #5d2de0 0%, #d6409f 100%)",
+    titulo: "IA Generativa na Prática",
+    descricao: "LLMs, engenharia de prompt e RAG para criar aplicações inteligentes.",
+    aulas: 24,
+    horas: "8h",
+  },
+  {
+    id: 5,
+    categoria: "DevOps",
+    emoji: "🐳",
+    cor: "linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%)",
+    titulo: "Docker & Kubernetes",
+    descricao: "Containerize e orquestre aplicações prontas para escalar na nuvem.",
+    aulas: 30,
+    horas: "9h",
+  },
+  {
+    id: 6,
+    categoria: "Fundamentos",
+    emoji: "🎨",
+    cor: "linear-gradient(135deg, #22c55e 0%, #14b8a6 100%)",
+    titulo: "HTML, CSS & JavaScript",
+    descricao: "A base essencial da web moderna, com layouts responsivos e interatividade.",
+    aulas: 54,
+    horas: "18h",
+  },
+];
+
+export default conteudos;
